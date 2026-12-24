@@ -41,6 +41,8 @@ code{background:#efe5d6;border-radius:5px;padding:0 4px;font-size:14px}
 <li>🏆 Gespeichert wird nur: dein Name in der Liste, dein Bild, deine Sterne und an welchem Tag du gewonnen hast.</li>
 <li>📮 Keine E-Mail, keine Telefonnummer, kein Passwort, kein Foto.</li>
 <li>🗑️ Mit „Meine Daten löschen“ ist alles weg.</li>
+<li>📊 Die App zählt ohne Namen mit, welche Märkte gespielt werden und wo es schwierig wird – damit wir das Spiel besser machen.
+Wer du bist, weiß dabei niemand. Mama oder Papa können das ausschalten.</li>
 </ul>
 </section>
 
@@ -96,10 +98,36 @@ im Speicher der App auf dem Gerät (nicht im Browser). Sie verschwinden, wenn di
 Die App sendet dieselben Daten an denselben Server (Cloudflare) und zusätzlich ihre Versionsnummer.</li>
 <li>Schrift und Musik sind in der App eingebaut: Es werden <b>keine</b> Daten an Google Fonts oder GitHub übertragen.
 Die App lädt nichts nach und öffnet keine Webseiten.</li>
-<li>Kein Tracking, keine Werbung, keine Werbe-Kennung (IDFA), keine Analyse-Werkzeuge; Apple stellt die App über den
-App Store bzw. TestFlight bereit (dafür gelten die Datenschutzbestimmungen von Apple).</li>
+<li>Kein Tracking, keine Werbung, keine Werbe-Kennung (IDFA), keine fremden Analyse-Werkzeuge; Apple stellt die App über den
+App Store bzw. TestFlight bereit (dafür gelten die Datenschutzbestimmungen von Apple). Ab Version 1.0.1 sendet die App eine
+eigene <b>anonyme Spielstatistik</b> (siehe unten), die Eltern ausschalten können.</li>
 <li>Mit dem Spieler-Code (Profil → 🔑 Spieler-Code) kann dasselbe Profil im Web-Spiel und in der App verwendet werden.</li>
 </ul>
+
+<h3>Anonyme Spielstatistik (App ab Version 1.0.1)</h3>
+<p>Damit wir sehen, welche Märkte gespielt werden, wo Kinder hängen bleiben und ob das Spiel auf älteren Geräten flüssig läuft,
+schickt die App <b>anonyme Spielereignisse</b> an einen eigenen kleinen Server. Das gilt für alle Spiele der Purrer-Spiele-Familie gleich.</p>
+<table>
+<tr><th>Daten</th><th>Wozu</th></tr>
+<tr><td>Spielereignisse: Bildschirm geöffnet, Markt gestartet/geschafft/verloren/abgebrochen (mit Spieldauer in Sekunden), Sterne,
+Ausbauten im Spiel (mit Spielgeld-Preis), Adventkalender-Aufgabe, Probleme im Spiel (z.&nbsp;B. „Stapel umgefallen“, „Kunden ungeduldig“,
+Grund einer Niederlage), Bestenliste ein/aus (nur das, ohne Namen oder Code)</td><td>Welche Märkte beliebt sind, wo es zu schwer ist</td></tr>
+<tr><td>Ladezeit, Bildrate (fps), Hinweis „App wurde beim letzten Mal nicht sauber beendet“</td><td>Leistung und Abstürze erkennen</td></tr>
+<tr><td>App-Version, Build-Nummer, Kanal (TestFlight/App Store), iPhone oder iPad, Hoch- oder Querformat, iOS-Hauptversion (z.&nbsp;B. „18“)</td><td>Fehler einer Version oder Geräteart zuordnen</td></tr>
+<tr><td>Sitzungs-Kennung (Zufallszeichen, neu bei jedem Öffnen der App, nie gespeichert), Tages-Kennung (Zufallszeichen, nur für den
+laufenden Kalendertag, am nächsten Tag neu) und die Zahl der Tage, an denen auf dem Gerät schon gespielt wurde (höchstens 60)</td><td>Spieler pro Tag zählen, ohne jemanden über mehrere Tage wiederzuerkennen</td></tr>
+</table>
+<p><b>Nicht</b> gesendet werden: Name oder Spitzname, Spieler-Code oder Geräte-Schlüssel der Bestenliste, Geräte- oder Werbe-Kennung
+(IDFA/IDFV), Standort, Freitext. Der Server speichert <b>keine IP-Adressen</b> (gegen Überlastung nur ein nicht umkehrbarer Tages-Hash, nach höchstens 2 Tagen gelöscht; Server-Protokolle sind ausgeschaltet).
+Die einzelnen Ereignisse werden nach <b>30 Tagen</b> gelöscht, danach bleiben nur Tagessummen. Es gibt keine Verknüpfung mit der Bestenliste,
+kein Tracking und keine Werbung.</p>
+<p><b>Ausschalten:</b> Im Spielmenü unten „Für Eltern“ antippen, die Rechenaufgabe lösen und „Anonyme Spielstatistik senden“ ausschalten.
+Ab dann wird nichts mehr gesammelt oder gesendet, und noch nicht Gesendetes wird vom Gerät gelöscht. Ohne Internet sammelt die App
+höchstens 500 Ereignisse auf dem Gerät und sendet sie später.</p>
+<p>Testversionen ohne App Store/TestFlight (Entwicklung, Simulator) senden nie. Den Statistik-Server betreibt ebenfalls
+<b>Cloudflare, Inc.</b> (USA) als Auftragsverarbeiter, zertifiziert nach dem EU-US Data Privacy Framework; die Datenbank liegt in
+einem Rechenzentrum in Westeuropa. Rechtsgrundlage: berechtigtes Interesse an einem
+fehlerfreien, kindgerechten Spiel (Art. 6 Abs. 1 lit. f DSGVO); Widerspruch jederzeit über den Schalter.</p>
 
 <h3>Wie lange?</h3>
 <p>Bis zum Löschen über „Meine Daten löschen“, automatisch nach <b>12 Monaten ohne Spiel</b>. Wochen- und Advent-Listen beginnen
@@ -108,7 +136,7 @@ jeweils neu; ältere Ergebnisse werden mit dem Spieler gelöscht.</p>
 <h3>Ihre Rechte</h3>
 <p>Auskunft, Berichtigung, Löschung, Einschränkung, Widerruf der Einwilligung – am einfachsten im Spiel (Profil → „Daten löschen“)
 oder per E-Mail an die oben genannte Adresse. Beschwerden: Österreichische Datenschutzbehörde, <a href="https://www.dsb.gv.at/" rel="noopener">dsb.gv.at</a>.</p>
-<p class="klein">Stand: 21. Dezember 2026</p>
+<p class="klein">Stand: 22. Dezember 2026 (anonyme Spielstatistik für die App ab Version 1.0.1)</p>
 </section>
 <section>
 <h2>Musik</h2>
